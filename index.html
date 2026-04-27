@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Hover AI | Mission Control</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <main class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <div class="logo-text">
+                    <h1>MARS HOVER</h1>
+                    <span>MISSION CONTROL</span>
+                </div>
+            </div>
+
+            <nav class="controls-section">
+                <div class="control-group">
+                    <label>Algorithm</label>
+                    <select id="algo-select">
+                        <option value="astar">A* (Optimal)</option>
+                        <option value="ucs">UCS (Dijkstra's)</option>
+                        <option value="bfs">BFS (Shortest Steps)</option>
+                        <option value="dfs">DFS (Exploratory)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Mission Speed</label>
+                    <input type="range" id="speed-range" min="100" max="1000" step="100" value="300" reversed>
+                </div>
+
+                <div class="button-grid">
+                    <button id="start-btn" class="btn primary">▶ START MISSION</button>
+                    <button id="reset-btn" class="btn secondary">↻ RESET MAP</button>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="edit-mode-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="edit-mode">
+                            <span class="slider round"></span>
+                        </label>
+                        <span>Terrain Editor</span>
+                    </div>
+
+                    <div class="edit-mode-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="dual-rover-mode">
+                            <span class="slider round"></span>
+                        </label>
+                        <span>Dual Rover System</span>
+                    </div>
+
+                    <div class="edit-mode-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <span>Mission Audio</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="stats-panel">
+                <h3>MISSION DATA</h3>
+                <div class="stat-card">
+                    <span class="label">Battery Status</span>
+                    <div class="battery-container">
+                        <div id="battery-bar" class="battery-fill" style="width: 100%;"></div>
+                        <span id="battery-text">100%</span>
+                    </div>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="label">Energy Used</span>
+                        <span id="energy-used" class="value">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="label">Samples</span>
+                        <span id="samples-count" class="value">0 / 3</span>
+                    </div>
+                </div>
+                <div class="stat-card full">
+                    <span class="label">Current Action</span>
+                    <span id="status-text" class="value status">Standby...</span>
+                </div>
+
+                <div class="stat-card full weather-card" id="weather-panel">
+                    <span class="label">Martian Weather</span>
+                    <div class="weather-info">
+                        <span id="weather-icon">☀️</span>
+                        <span id="weather-text" class="value">Clear Skies</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-panel glass">
+                <h3>MISSION LOGS</h3>
+                <div id="mission-logs" class="logs-container">
+                    <!-- Logs will be added here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Display -->
+        <section class="display-area">
+            <div class="top-display glass">
+                <canvas id="analytics-chart"></canvas>
+            </div>
+            <div class="grid-container glass" id="mission-grid">
+                <!-- Grid cells will be generated here -->
+            </div>
+            
+            <div class="legend glass">
+                <div class="legend-item" data-type="flat">
+                    <div class="box flat"></div>
+                    <span>Flat (2)</span>
+                </div>
+                <div class="legend-item" data-type="sand">
+                    <div class="box sand"></div>
+                    <span>Sand (3)</span>
+                </div>
+                <div class="legend-item" data-type="obstacle">
+                    <div class="box obstacle"></div>
+                    <span>Rock</span>
+                </div>
+                <div class="legend-item">
+                    <div class="box base">🏠</div>
+                    <span>Base</span>
+                </div>
+                <div class="legend-item">
+                    <div class="box sample">💎</div>
+                    <span>Sample</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
